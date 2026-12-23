@@ -1,0 +1,10 @@
+{
+  "title": "Goodwill",
+  "brand": "Sanskruti Coaching",
+  "question": "A bakery sells for ₹7 lakh. Its identifiable net assets are worth ₹5 lakh. Why pay extra?",
+  "answer": "Purchased goodwill = ₹7 lakh − ₹5 lakh = ₹2 lakh",
+  "script": "Student: सर, इस बेकरी के लिए कोई दो लाख ज़्यादा क्यों देगा? | Sir, is bakery ke liye koi do lakh zyada kyun dega?\nTeacher: देखो, पाँच लाख की तो शुद्ध संपत्ति है, लेकिन खरीदार सात लाख दे रहा है। | Net assets ₹5 lakh ke hain. Buyer ₹7 lakh de raha hai. | table | The deal ~ Amount ; Net assets ~ ₹5,00,000 ; Price paid ~ ₹7,00,000\nStudent: अच्छा! क्योंकि कस्टमर्स यहीं बार बार आते हैं? | Achha! Kyunki customers yahin baar-baar aate hain? | idea | Loyal customers come back.\nTeacher: हाँ! अच्छी रेप्युटेशन से फ्यूचर में ज़्यादा प्रॉफिट की उम्मीद है। | Haan! Reputation se future mein zyada profit ki ummeed hai. | idea | A good reputation can increase expected future profits.\nStudent: तो सात लाख माइनस पाँच लाख, दो लाख की गुडविल! | Toh ₹7 lakh minus ₹5 lakh… ₹2 lakh ki goodwill! | answer\nTeacher: बिल्कुल! अब बताओ, अगर प्राइस आठ लाख हो, तो गुडविल कितनी? | Bilkul! Ab price ₹8 lakh ho, toh goodwill kitni? | quiz | Price = ₹8 lakh / Net assets = ₹5 lakh / Goodwill = ?",
+  "mode": "sample",
+  "speed": 1,
+  "limit": 180
+}

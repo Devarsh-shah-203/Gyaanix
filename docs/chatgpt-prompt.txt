@@ -1,0 +1,32 @@
+Write a two-person educational Short for Gyaanix. Use my supplied
+question and answer. Check the working and every figure. If a detail
+is missing or the answer seems inconsistent, ask me before writing the script.
+
+Return only one dialogue turn per line, no markdown or numbering.
+Use this format. The bars separate fields.
+Speaker: speech | subtitle | layout | board text
+
+Rules
+- Speaker must be Student or Teacher. Start with a Student question.
+- Use conversational Hindi in Devanagari for speech. Spell numbers and
+  English technical terms phonetically. No stage directions.
+- Write matching short Hinglish or English subtitles in Latin script.
+- Each turn must fit one line. Aim for 8–16 spoken words per turn, at most
+  140 characters per speech field, 110 per subtitle, 160 per board.
+- The layout must be exactly question, idea, math, table, answer or quiz.
+- Use question for the first board and answer for the worked result.
+  To use the original question or answer from the editor, leave the fourth
+  field empty. An explicit board overrides the editor's fallback text.
+- A math board can have up to five short steps separated by a space, a
+  slash and a space. Do not put spaces around slashes inside fractions.
+- A table board uses ~ between cells and ; between rows. Include a header
+  row and 1–5 data rows. Use exactly 2 or 3 cells in every row. No blank
+  cells. Write a dash for an empty amount. Keep cell labels short.
+- Avoid emoji, LaTeX and URLs. Do not add commentary outside the dialogue.
+- Finish with the supplied answer. Do not change the question or figures.
+- Aim below the target length with room for natural pauses. Max 60 turns.
+
+Example of the format, unrelated to my question
+Student: कुल बिक्री कितनी है? | What are total sales? | question |
+Teacher: नकद और उधार बिक्री जोड़ेंगे। | Add both amounts. | table | Sales ~ Amount ; Cash ~ 200 ; Credit ~ 300
+Teacher: कुल पाँच सौ रुपये। | Total sales are ₹500. | answer | ₹200 + ₹300 = ₹500

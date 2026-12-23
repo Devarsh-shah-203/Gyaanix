@@ -1,0 +1,9 @@
+{
+  "title": "Journal entry",
+  "brand": "Sanskruti Coaching",
+  "question": "We bought furniture for ₹12,000 in cash. What is the journal entry?",
+  "answer": "Debit Furniture A/c and credit Cash A/c by ₹12,000 each.",
+  "script": "Student: सर, फर्नीचर खरीदा है। पर्चेज़ अकाउंट डेबिट होगा? | Should we debit Purchases?\nTeacher: इसे ऑफिस में इस्तेमाल करेंगे, बेचने के लिए नहीं। | We will use the furniture in the office. | idea | Furniture is a fixed asset.\nStudent: तो फर्नीचर बढ़ा और कैश घटा? | So furniture increases and cash decreases? | math | Furniture increases = Debit / Cash decreases = Credit\nTeacher: सही। फर्नीचर डेबिट और कैश क्रेडिट, दोनों बारह हज़ार। | Record ₹12,000 on each side. | table | Particulars ~ Dr (₹) ~ Cr (₹) ; Furniture A/c ~ 12,000 ~ — ; To Cash A/c ~ — ~ 12,000\nTeacher: दोनों तरफ़ बराबर रकम होनी चाहिए। | Check that both totals match.",
+  "mode": "silent",
+  "limit": 180
+}

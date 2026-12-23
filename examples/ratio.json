@@ -1,0 +1,9 @@
+{
+  "title": "Sacrificing ratio",
+  "brand": "Sanskruti Coaching",
+  "question": "A and B share 3 : 2. They give C one fifth, equally. What is the new ratio?",
+  "answer": "New ratio of A, B and C = 5 : 3 : 2",
+  "script": "Student: सर, दोनों पार्टनर कितना हिस्सा छोड़ेंगे? | How much does each partner give up?\nTeacher: एक बटा पाँच का आधा, यानी एक बटा दस। | Both give up the same share. | math | C receives 1/5 / Each gives 1/5 × 1/2 / = 1/10\nTeacher: ए के पास पाँच बटा दस और बी के पास तीन बटा दस बचेगा। | Subtract one tenth from each old share. | table | Partner ~ Old ~ New ; A ~ 6/10 ~ 5/10 ; B ~ 4/10 ~ 3/10 ; C ~ — ~ 2/10\nStudent: तो नया अनुपात पाँच, तीन और दो है! | That adds up to ten tenths!",
+  "mode": "silent",
+  "limit": 180
+}

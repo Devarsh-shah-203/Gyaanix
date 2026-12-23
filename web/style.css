@@ -1,0 +1,58 @@
+:root{--ink:#162843;--blue:#2448bb;--muted:#53627a;--line:#d8dfe7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f4f6f8}
+.shell{max-width:1190px;margin:auto;padding:0 28px}
+header{background:var(--ink);color:white}
+header .shell{min-height:76px;padding-block:12px}
+.logo{font-weight:750;font-size:23px;letter-spacing:-.7px}
+.logo span{display:inline-grid;place-items:center;background:#ffda70;color:var(--ink);width:36px;height:36px;border-radius:11px;font-size:15px;margin-right:8px}
+.logo b{color:#b6f1d1;font-weight:500}
+.row,.actions,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;align-items:start;gap:36px;padding-block:30px!important}
+h1,h2,h3{margin:0;letter-spacing:-.5px}
+h1{font-size:30px}
+h2{font-size:21px}
+h3{font-size:17px}
+button,input,textarea,select,.download{font:inherit;padding:10px 13px;border-radius:9px;color:var(--ink);background:white;border:1px solid var(--line);max-width:100%}
+button,.download{cursor:pointer;font-size:14px;font-weight:600;text-align:center}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.46;cursor:default}
+button.primary,.primary:hover{background:var(--blue);border-color:var(--blue);color:white}
+button.text{color:var(--blue);border:0;padding:6px 0;background:transparent}
+nav button{background:#ffffff10;border-color:#ffffff50;color:white}
+nav button:hover{color:#ffda70;border-color:#ffda70}
+.tabs{display:flex;gap:22px;margin:16px 0 18px;border-bottom:1px solid var(--line)}
+.tabs button{border:none;background:transparent;padding:12px 2px;border-radius:0;color:var(--muted)}
+.tabs .active{border-bottom:3px solid var(--blue);color:var(--blue)}
+.panel,aside{background:white;border:1px solid #e0e5ea;padding:22px;border-radius:18px;box-shadow:0 3px 9px #17274405}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:620;font-size:14px}
+label:has(input),label:has(textarea),label:has(select){margin-bottom:16px}
+input,textarea,select{display:block;margin-top:6px;font-size:15px;font-weight:400;width:100%}
+.intro select{width:auto;margin:0}
+textarea{resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:2px solid #96adf7}
+p,small,#status,#duration,details{color:var(--muted);font-size:13px}
+p{margin:8px 0 16px}
+summary{cursor:pointer;color:var(--blue)}
+code{overflow-wrap:anywhere}
+.wide{display:block;margin-top:16px;width:100%}
+aside{position:sticky;top:10px;padding:17px 20px}
+#stage{background:#e9edf2;display:grid;place-items:center;border-radius:12px;overflow:hidden;max-width:100%;width:min(100%,32vh);margin:12px auto;aspect-ratio:9/16}
+#stage>*{width:100%}
+#placeholder{text-align:center;padding:22px}
+#status{margin:6px 0 12px;overflow-wrap:anywhere}
+#status.error{color:#b5282c}
+progress,audio{width:100%;margin-top:10px}
+.download{background:#b6f1d1;text-decoration:none}
+.avatar{text-align:center;background:#f1f5fb;border-radius:14px;padding:16px;margin-bottom:14px}
+.avatar img{display:block;width:115px;margin:auto}
+.avatar label{margin:12px 0 0;text-align:left}
+#swap{margin-bottom:15px}
+#turnList{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+#turnList button{padding:8px 10px}
+#turnList .active{background:#e4ecff;color:#1544bf;border-color:#1544bf}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr);gap:18px}.shell{padding:0 14px}aside{position:static}.tabs{gap:10px}.panel{padding:16px}#stage{width:260px}}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gyaanix</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="row shell">
+  <div class="logo"><span>▶</span> Gyaanix</div>
+  <nav><button id="open">Open project</button><button id="save">Save project</button></nav>
+  <input type="file" hidden id="project" accept=".json">
+</div></header>
+<main class="shell">
+<section>
+  <div class="row intro">
+    <h1>Lesson editor</h1>
+    <select id="example" aria-label="Load a lesson">
+      <option value="goodwill">Goodwill · voiced</option>
+      <option value="journal">Journal entry</option>
+      <option value="ratio">Sacrificing ratio</option>
+      <option value="blank">+ New lesson</option>
+    </select>
+  </div>
+  <div class="tabs">
+    <button id="lessonTab" class="active">01 &nbsp; Script</button>
+    <button id="castTab">02 &nbsp; Cast &amp; voice</button>
+    <button id="turnsTab">03 &nbsp; Scenes</button>
+  </div>
+  <div class="panel" id="lesson">
+    <div class="pair">
+      <label>Lesson title<input id="title" maxlength="54" placeholder="e.g. Profit sharing"></label>
+      <label>Channel name<input id="brand" maxlength="42"></label>
+    </div>
+    <label>Question<textarea rows="2" id="question" maxlength="260"></textarea></label>
+    <label>Correct answer<textarea rows="2" id="answer" maxlength="260"></textarea></label>
+    <div class="row">
+      <label for="script">Dialogue</label>
+      <button id="prompt" class="text">Copy ChatGPT prompt</button>
+    </div>
+    <textarea id="script" rows="9" maxlength="14000" spellcheck="false" placeholder="Student: Sir, how do we calculate goodwill?&#10;Teacher: Subtract the net assets from the purchase price."></textarea>
+    <p>Use one turn per line. Start with Student: or Teacher: and leave the script empty for a simple Q&amp;A.</p>
+    <details><summary>Optional layouts and captions</summary>
+      <p>Use vertical bars to separate speech, caption, layout and board text. Hindi speech works best in Devanagari. Each line can be edited in Scenes.</p>
+      <code>Teacher: दो लाख। | Two lakh. | math | ₹7 lakh − ₹5 lakh / = ₹2 lakh</code>
+      <p>Layouts include question, idea, math, table, answer and quiz. Use spaces around / for steps. For a table, separate cells with ~ and rows with a semicolon.</p>
+    </details>
+    <button class="primary wide" id="toCast">Choose cast and voices →</button>
+  </div>
+  <div id="cast" class="panel" hidden>
+    <h2>Who’s speaking?</h2>
+    <p>Choose a voice for each role. Use Swap to switch the two avatars.</p>
+    <div class="pair">
+      <div class="avatar"><img id="studentFace" alt="Student"><strong id="studentName"></strong>
+        <label>Student voice<select id="studentVoice"></select></label></div>
+      <div class="avatar"><img id="teacherFace" alt="Teacher"><strong id="teacherName"></strong>
+        <label>Teacher voice<select id="teacherVoice"></select></label></div>
+    </div>
+    <button id="swap">⇄ Swap avatars</button>
+    <label>Audio source<select id="mode">
+      <option value="sample">Goodwill sample · original clips</option>
+      <option value="kokoro">Kokoro · Hindi voices on this PC</option>
+      <option value="recordings">My recordings only</option>
+      <option value="silent">Captions only · no automatic speech</option>
+    </select></label>
+    <p id="explain"></p>
+    <div class="pair">
+      <label>AI speech speed<select id="speed">
+        <option>0.85</option><option>0.95</option><option>1</option><option>1.1</option><option>1.2</option>
+      </select></label>
+      <label>Target length in seconds<input id="limit" type="number" value="180" min="0" max="360"></label>
+    </div>
+    <p>Preview can run past your target. Full export waits until you shorten the lesson or raise the target. Use 0 to disable the target within the six-minute maximum.</p>
+    <button class="primary wide" id="toTurns">Review scenes →</button>
+  </div>
+  <div id="turns" class="panel" hidden>
+    <div class="row"><h2>Scene review</h2><small id="count"></small></div>
+    <div id="turnList"></div>
+    <div id="fields" hidden>
+      <div class="pair"><label>Speaker<select id="role"><option>student</option><option>teacher</option></select></label>
+      <label>Board layout<select id="kind"><option>question</option><option>idea</option><option>math</option><option>table</option><option>answer</option><option>quiz</option></select></label></div>
+      <label>Speech<textarea id="speech" maxlength="180" rows="2"></textarea></label>
+      <label>Subtitle<textarea id="caption" maxlength="180" rows="2"></textarea></label>
+      <label>Board text<textarea id="board" maxlength="380" rows="3"></textarea></label>
+      <p id="boardHelp"></p>
+      <button class="primary" id="apply">Apply scene</button>
+      <button id="undo">Discard edits</button>
+      <hr>
+      <h3>Audio for this scene</h3>
+      <p id="audioInfo"></p>
+      <input id="clip" type="file" hidden accept="audio/*,.m4a,.webm">
+      <div class="actions"><button id="listen">Hear voice</button><button id="attach">Add clip</button>
+        <button id="record">Record mic</button><button id="remove">Remove clip</button></div>
+      <audio id="audio" controls hidden></audio>
+    </div>
+  </div>
+</section>
+<aside>
+  <div class="row"><h2>Preview</h2><small>9:16 &nbsp; • &nbsp; MP4</small></div>
+  <div id="stage">
+    <img alt="Scene preview" id="still" hidden>
+    <video id="movie" controls playsinline hidden></video>
+    <div id="placeholder">Enter a question and answer to see your scene.</div>
+  </div>
+  <div class="row"><span id="duration"></span><button class="text" id="refresh">View still</button></div>
+  <progress id="progress" max="100" value="0" hidden></progress>
+  <div role="status" id="status"></div>
+  <div class="pair"><button id="preview">Build preview</button><button class="primary" id="render">Export 1080p</button></div>
+  <a class="wide download" hidden id="download">Download MP4 ↓</a>
+</aside>
+</main>
+</body></html>
